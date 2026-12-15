@@ -1,0 +1,21 @@
+-- p67-4.103.053 兼容性模块
+-- 在加载时保存 os.execute，处理其被 nil 的问题
+
+local function setupOsExecuteCompat()
+    local _orig_os_exec = os.execute
+    if _orig_os_exec then
+        rawset(os, '_saved_exec', _orig_os_exec)
+        local mt = getmetatable(os) or {}
+        local orig_index = mt.__index
+        mt.__index = function(t, k)
+            if k == 'execute' and os.execute == nil then
+                return rawget(os, '_saved_exec')
+            end
+            if orig_index then return orig_index(t, k) end
+            return rawget(t, k)
+        end
+        setmetatable(os, mt)
+    end
+end
+
+setupOsExecuteCompat()
