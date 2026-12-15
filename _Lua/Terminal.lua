@@ -35,6 +35,19 @@
 --
 
 
+-- p67-4.103.053 兼容性处理：保存并恢复 os.execute
+pcall(function()
+    if os.execute then
+        rawset(os, '_saved_exec', os.execute)
+        local m = getmetatable(os) or {}
+        local oi = m.__index
+        m.__index = function(t, k)
+            if k == 'execute' and os.execute == nil then return rawget(os, '_saved_exec') end
+            return oi and oi(t, k) or rawget(t, k)
+        end
+        setmetatable(os, m)
+    end
+end)
 
 local BAND9_PRO_DIR = '/data/quickapp/files/com.shell.liangyi/'
 local BAND10_PRO_DIR = '/data/data/com.shell.liangyi/'
