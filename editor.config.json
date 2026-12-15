@@ -27,7 +27,8 @@
             "temperatureUnitType": "celsius",
             "jsFilename": "_lua/_Lua/Terminal.lua",
             "jsImgNames": [
-              "_lua/_Lua/p67_compat.bin"
+              "_lua/_Lua/p67_compat.bin",
+              "_lua/_Lua/terminal_core.bin"
             ],
             "fileRef": "layout引用",
             "spriteExtra": [],
